@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Primary Meta Tags -->
+  <title>Mujtahidul Hasan Sami — Software Engineer &amp; CSE Undergrad</title>
+  <meta name="title" content="Mujtahidul Hasan Sami — Software Engineer &amp; CSE Undergrad">
+  <meta name="description" content="Mujtahidul Hasan Sami — software engineer and Computer Science &amp; Engineering student at BRAC University. Exploring telemetry systems, algorithms, and ideas that take flight.">
+  <meta name="keywords" content="Mujtahidul Hasan Sami, BRAC University, CubeSAT, Codeforces MizukiHiroshi, C++, Java, JavaScript, Software Engineering">
+  <meta name="author" content="Mujtahidul Hasan Sami">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Mujtahidul Hasan Sami — Portfolio">
+  <meta property="og:description" content="Computer Science &amp; Engineering Student at BRAC University. Telemetry systems, competitive programming, and software development.">
+  <meta property="og:image" content="assets/images/hero-poster.jpg">
+  <meta name="theme-color" content="#11120f">
+
+  <!-- Favicon -->
+  <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+
+  <!-- Google Fonts: Instrument Serif, Cormorant Garamond & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="css/editorial.css">
+  <link rel="stylesheet" href="css/cinematic.css">
+  <noscript>
+    <style>
+      .mobile-nav-toggle { display: none; }
+      .header-container { grid-template-columns: 1fr auto; }
+      .header-nav-pills { display: flex; grid-column: 1 / -1; grid-row: 2; flex-wrap: wrap; justify-content: center; }
+      .header-container .header-actions { grid-column: 2; grid-row: 1; }
+      .site-header { position: absolute; }
+      .hero-stage { padding-top: 160px; }
+    </style>
+  </noscript>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <!-- Navigation stays live above the cinematic background. -->
+  <header class="site-header" id="site-header">
+    <div class="container header-container">
+      <a class="header-brand" href="#hero" aria-label="Sami — home">sami<span aria-hidden="true">*</span></a>
+      <nav class="header-nav-pills" id="main-navigation" aria-label="Main navigation">
+        <a href="#projects" class="nav-pill">Work</a>
+        <a href="#about" class="nav-pill">About</a>
+        <a href="#skills" class="nav-pill">Stack</a>
+        <a href="#honors" class="nav-pill">Honors</a>
+        <a href="#contact" class="nav-pill">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="resume.pdf" download="Mujtahidul Hasan Sami - Resume.pdf" class="header-resume">Resume <span aria-hidden="true">&#8599;</span></a>
+        <button class="mobile-nav-toggle" type="button" aria-label="Open navigation" aria-controls="main-navigation" aria-expanded="false">
+          <svg fill="none" stroke="currentColor" width="18" height="18" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="cinematic-hero" id="hero" aria-labelledby="hero-title">
+      <div class="hero-media" aria-hidden="true">
+        <picture class="hero-poster">
+          <source media="(max-width: 700px)" srcset="assets/images/vid01-poster-mobile.webp">
+          <img src="assets/images/vid01-poster.webp" alt="" width="1920" height="1080" fetchpriority="high" decoding="async">
+        </picture>
+        <video class="hero-video" id="hero-video" autoplay muted playsinline preload="none" tabindex="-1"
+          data-desktop-src="assets/video/vid01-desktop.mp4"
+          data-mobile-src="assets/video/vid01-mobile.mp4"
+          data-fallback-src="assets/video/vid01-desktop.webm"
+          data-mobile-fallback-src="assets/video/vid01-mobile.webm"></video>
+      </div>
+      <div class="hero-shade" aria-hidden="true"></div>
+      <div class="container hero-stage">
+        <div class="hero-topline">
+          <span>Independent mind.<br>Engineering spirit.</span>
+          <span class="hero-location"><span class="location-dot" aria-hidden="true"></span> Dhaka, Bangladesh<br><span class="location-coordinate">23.81&deg; N &nbsp; 90.41&deg; E</span></span>
+        </div>
+        <div class="hero-body">
+          <div class="hero-identity">
+            <p class="hero-caption">Software engineer &amp; curious builder</p>
+            <h1 class="cinematic-wordmark" id="hero-title" aria-label="Mujtahidul Hasan Sami">
+              <span class="hero-heading-line" aria-hidden="true">Sami<span class="wordmark-star">*</span></span>
+            </h1>
+          </div>
+          <div class="hero-intro">
+            <span class="hero-intro-label">A little logic. A lot of possibility.</span>
+            <p>I&rsquo;m Mujtahidul Hasan Sami, a CSE student at BRAC University. I turn curiosity into code, connected systems, and ideas that take flight.</p>
+            <a href="#projects" class="hero-work-link">Explore my work <span class="round-arrow" aria-hidden="true">&#8599;</span></a>
+            <div class="hero-socials" aria-label="Social profiles">
+              <a href="https://github.com/dimetsukokonoi" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a>
+              <a href="https://www.linkedin.com/in/mujtahidulhasansami" target="_blank" rel="noopener noreferrer">LinkedIn &#8599;</a>
+            </div>
+          </div>
+        </div>
+        <div class="hero-footline">
+          <a href="#about" class="hero-scroll-link"><span aria-hidden="true">&#8595;</span> <span class="scroll-hint">Scroll to explore</span></a>
+          <span class="hero-edition">Portfolio &mdash; 2026</span>
+          <button class="scene-toggle" id="scene-toggle" type="button" aria-controls="hero-video" aria-label="Pause background animation" aria-pressed="false" hidden>
+            <svg class="scene-toggle-icon" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path class="pause-icon" d="M3 2v8M9 2v8" stroke="currentColor" stroke-width="1.5"/><path class="play-icon" d="m3 1 8 5-8 5Z" fill="currentColor"/></svg>
+            <span class="scene-toggle-label">Pause scene</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Profile -->
+    <section class="section-editorial porcelain-backdrop" id="about">
+      <div class="container">
+        <div class="intro-statement" data-reveal>
+          <span class="section-eyebrow">01 / The person behind the pixels</span>
+          <p>For the curious,<br>and the <em>builders.</em></p>
+          <a href="#projects" class="intro-jump" aria-label="Discover selected work"><span aria-hidden="true">&#8600;</span></a>
+        </div>
+
+        <!-- Editorial section heading -->
+        <div class="editorial-section-header">
+          <h2 class="editorial-giant-title">
+            about <span class="phonetic-badge">(s&#257;m-&#275;)</span>
+          </h2>
+          <p class="editorial-sub-desc">
+            Academic foundation, embedded aerospace research, and competitive problem solving.
+          </p>
+        </div>
+
+        <!-- Portrait and profile -->
+        <div class="about-editorial-grid">
+          <!-- Arched Architectural Photo Portal -->
+          <div class="arch-portal-card">
+            <div class="arch-frame">
+              <img src="uploads/profile.webp" alt="Mujtahidul Hasan Sami" class="arch-photo-img" loading="lazy" decoding="async" width="640" height="800">
+            </div>
+            <div class="arch-badge-footer">
+              <span>Mujtahidul Hasan Sami</span>
+              <span>BRACU &bull; Class of '27</span>
+            </div>
+          </div>
+
+          <!-- Profile narrative -->
+          <div>
+            <div class="editorial-narrative">
+              Undergraduate
+              <span class="inline-badge-icon" title="BRAC University">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M12 3L1 9L12 15L21 10.09V17H23V9M5 13.18V17.18L12 21L19 17.18V13.18L12 17L5 13.18Z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              Computer Science &amp; Engineering student at BRAC University (graduating 2027). Serving as Assistant Director of Research &amp; Project Management at the Robotics Club of BRAC University (ROBU)
+              <span class="inline-badge-icon" title="Robotics">
+                <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="11" width="18" height="10" rx="2" stroke-width="1.5"/><circle cx="8.5" cy="16" r="1.5" fill="currentColor"/><circle cx="15.5" cy="16" r="1.5" fill="currentColor"/><path d="M12 5V11M8 5H16" stroke-width="1.5" stroke-linecap="round"/></svg>
+              </span>
+              and instructor for the &ldquo;Basics of Robotics&rdquo; (BOR) curriculum.
+              A deep dedication to competitive programming
+              <span class="inline-badge-icon" title="Algorithms">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M16 18L22 12L16 6M8 6L2 12L8 18" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              with 250+ Codeforces problems solved, alongside engineering the CubeSAT
+              <span class="inline-badge-icon" title="Aerospace Telemetry">
+                <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke-width="1.5"/><path d="M3.6 9H20.4M3.6 15H20.4M12 3C14.5 7 14.5 17 12 21M12 3C9.5 7 9.5 17 12 21" stroke-width="1.5"/></svg>
+              </span>
+              satellite telemetry descent system.
+            </div>
+
+            <!-- Structured Metadata Ledger -->
+            <div class="editorial-facts-row">
+              <div class="editorial-fact-cell">
+                <span class="fact-cell-label">Institution</span>
+                <span class="fact-cell-val">BRAC University</span>
+              </div>
+
+              <div class="editorial-fact-cell">
+                <span class="fact-cell-label">Discipline</span>
+                <span class="fact-cell-val">B.Sc. in CSE ('27)</span>
+              </div>
+
+              <div class="editorial-fact-cell">
+                <span class="fact-cell-label">Direct Email</span>
+                <span class="fact-cell-val">
+                  <span style="font-size:0.9rem;">mujtahidulhasansami@gmail.com</span>
+                  <button class="copy-mini-btn" data-copy="mujtahidulhasansami@gmail.com" title="Copy Email">
+                    <svg width="15" height="15" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                  </button>
+                </span>
+              </div>
+
+              <div class="editorial-fact-cell">
+                <span class="fact-cell-label">Phone</span>
+                <span class="fact-cell-val">
+                  <span>+880 1933-021307</span>
+                  <button class="copy-mini-btn" data-copy="01933021307" title="Copy Phone">
+                    <svg width="15" height="15" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                  </button>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kinetic Numerical Metrics & Wavy Text Ribbon (Video 00:17 - 00:23) -->
+    <section class="metrics-and-ribbon-section">
+      <div class="container">
+        <div class="metrics-giant-grid">
+          <div class="metric-giant-card">
+            <span class="metric-giant-num">250+</span>
+            <span class="metric-giant-label">Codeforces Algorithmic Solves</span>
+          </div>
+
+          <div class="metric-giant-card">
+            <span class="metric-giant-num">01</span>
+            <span class="metric-giant-label">Champion &bull; Mapathon 2026 (RIMES)</span>
+          </div>
+
+          <div class="metric-giant-card">
+            <span class="metric-giant-num">04</span>
+            <span class="metric-giant-label">Blockchain Olympiad AI Category (Hong Kong Nom.)</span>
+          </div>
+
+          <div class="metric-giant-card">
+            <span class="metric-giant-num">02</span>
+            <span class="metric-giant-label">Runner-Up &bull; NSU Cybernauts Hackathon</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Wavy Undulating Animated Text Ribbon (Video 00:18 - 00:23) -->
+      <div class="wavy-ribbon-wrapper" aria-hidden="true">
+        <svg class="wavy-svg-canvas" viewBox="0 0 1600 120" preserveAspectRatio="none">
+          <path id="wavyPath" d="M 0 65 Q 400 115 800 65 T 1600 65" fill="none" stroke="transparent" />
+          <text class="wavy-text-path">
+            <textPath href="#wavyPath" startOffset="0%">
+              BRAC UNIVERSITY &#10038; CUBESAT TELEMETRY &#10038; CODEFORCES 250+ &#10038; MAPATHON 2026 CHAMPION &#10038; BASICS OF ROBOTICS &#10038; BLOCKCHAIN OLYMPIAD &#10038; SOFTWARE ENGINEERING &#10038;
+              <animate attributeName="startOffset" from="0%" to="-50%" dur="20s" repeatCount="indefinite" />
+            </textPath>
+          </text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- Works / Projects Section (Editorial Catalogue) -->
+    <section class="section-editorial" id="projects">
+      <div class="container">
+        <div class="editorial-section-header">
+          <h2 class="editorial-giant-title">
+            works <span class="phonetic-badge">(selected)</span>
+          </h2>
+          <p class="editorial-sub-desc">
+            Hardware telemetry systems, interactive simulation tools, and database applications.
+          </p>
+        </div>
+
+        <!-- Filter Pills Bar -->
+        <div class="project-filters-bar">
+          <button class="filter-btn-pill active" data-filter="all">All Projects</button>
+          <button class="filter-btn-pill" data-filter="hardware">Hardware &amp; Telemetry</button>
+          <button class="filter-btn-pill" data-filter="web">Web &amp; Simulation</button>
+          <button class="filter-btn-pill" data-filter="tools">Desktop &amp; Tools</button>
+        </div>
+
+        <!-- Editorial Projects List -->
+        <div class="projects-editorial-list">
+          <!-- 01: CubeSAT -->
+          <article class="project-item-card" data-category="hardware all">
+            <div class="project-item-header">
+              <span class="project-serial">/01</span>
+              <span class="project-discipline-tag">Aerospace &bull; Telemetry</span>
+            </div>
+
+            <h3 class="project-title-large">CubeSAT System</h3>
+            <div class="project-subtitle-line">Hardware &bull; Real-time Telemetry &bull; GPS Sensing &bull; C++</div>
+
+            <ul class="project-bullets-list">
+              <li>Engineered a miniature satellite-in-a-can system capable of streaming real-time sensor telemetry, environmental sensing, and GPS tracking during descent.</li>
+              <li>Architected reliable communications and data-logging workflows for competitive hardware engineering and aerospace research benchmarks.</li>
+              <li>Calibrated sensor arrays measuring barometric pressure, descent velocity, acceleration, and real-time positioning.</li>
+            </ul>
+
+            <div class="project-footer-row">
+              <div class="project-tags-cloud">
+                <span class="tag-badge">C++</span>
+                <span class="tag-badge">Microcontrollers</span>
+                <span class="tag-badge">Sensor Telemetry</span>
+                <span class="tag-badge">GPS Fusion</span>
+                <span class="tag-badge">Aerospace Benchmarks</span>
+              </div>
+
+              <div class="project-links-group">
+                <a href="https://github.com/dimetsukokonoi/CubeSAT" target="_blank" rel="noopener noreferrer" class="btn-editorial-pill primary">
+                  <span>Source on GitHub</span>
+                  <svg width="12" height="12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 02: CSE_Helper -->
+          <article class="project-item-card" data-category="web all">
+            <div class="project-item-header">
+              <span class="project-serial">/02</span>
+              <span class="project-discipline-tag">Web &bull; Simulation</span>
+            </div>
+
+            <h3 class="project-title-large">CSE_Helper</h3>
+            <div class="project-subtitle-line">Interactive Computer Science Concept Visualizer &bull; JavaScript</div>
+
+            <ul class="project-bullets-list">
+              <li>Developed an interactive simulation platform designed to visually demonstrate foundational computer science concepts for undergraduate coursework.</li>
+              <li>Enables students to observe algorithmic steps and data structures dynamically within the browser.</li>
+              <li>Engineered with zero third-party framework overhead, deployed with fast response times on Vercel.</li>
+            </ul>
+
+            <div class="project-footer-row">
+              <div class="project-tags-cloud">
+                <span class="tag-badge">JavaScript</span>
+                <span class="tag-badge">HTML5</span>
+                <span class="tag-badge">Algorithm Visualization</span>
+                <span class="tag-badge">Vercel Deployment</span>
+              </div>
+
+              <div class="project-links-group">
+                <a href="https://csehelper.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn-editorial-pill primary">
+                  <span>Open Live Demo</span>
+                  <svg width="12" height="12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 03: Taka Bachai -->
+          <article class="project-item-card" data-category="tools all">
+            <div class="project-item-header">
+              <span class="project-serial">/03</span>
+              <span class="project-discipline-tag">Desktop &bull; Database</span>
+            </div>
+
+            <h3 class="project-title-large">Taka Bachai</h3>
+            <div class="project-subtitle-line">Personal Finance Engine &bull; Java &bull; Relational SQL</div>
+
+            <ul class="project-bullets-list">
+              <li>Engineered a personal finance desktop application focused on database-driven transaction tracking and categorization.</li>
+              <li>Implemented backend business logic to analyze spending patterns and generate automated financial summaries.</li>
+              <li>Structured relational database schemas to ensure transaction integrity and historical tracking.</li>
+            </ul>
+
+            <div class="project-footer-row">
+              <div class="project-tags-cloud">
+                <span class="tag-badge">Java</span>
+                <span class="tag-badge">SQL</span>
+                <span class="tag-badge">Relational Database</span>
+                <span class="tag-badge">Object-Oriented Design</span>
+              </div>
+
+              <div class="project-links-group">
+                <a href="https://github.com/dimetsukokonoi/Taka_Bachai" target="_blank" rel="noopener noreferrer" class="btn-editorial-pill">
+                  <span>Source Code</span>
+                  <svg width="12" height="12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 04: TimeWizard -->
+          <article class="project-item-card" data-category="tools web all">
+            <div class="project-item-header">
+              <span class="project-serial">/04</span>
+              <span class="project-discipline-tag">Productivity &bull; Chrome API</span>
+            </div>
+
+            <h3 class="project-title-large">TimeWizard</h3>
+            <div class="project-subtitle-line">Task Duration &amp; Focus Browser Extension &bull; JavaScript</div>
+
+            <ul class="project-bullets-list">
+              <li>Created a focus-oriented Chrome browser extension to help users monitor task durations and manage daily workflows.</li>
+              <li>Integrated interactive browser UI elements maintaining high performance with zero background lag or resource drain.</li>
+              <li>Configured notifications and productivity tracking metrics.</li>
+            </ul>
+
+            <div class="project-footer-row">
+              <div class="project-tags-cloud">
+                <span class="tag-badge">JavaScript</span>
+                <span class="tag-badge">Chrome Extension API</span>
+                <span class="tag-badge">Productivity</span>
+              </div>
+
+              <div class="project-links-group">
+                <a href="https://github.com/dimetsukokonoi/TimeWizard" target="_blank" rel="noopener noreferrer" class="btn-editorial-pill">
+                  <span>View Extension</span>
+                  <svg width="12" height="12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 05: StockSync -->
+          <article class="project-item-card" data-category="web all">
+            <div class="project-item-header">
+              <span class="project-serial">/05</span>
+              <span class="project-discipline-tag">Cloud &bull; State Sync</span>
+            </div>
+
+            <h3 class="project-title-large">StockSync</h3>
+            <div class="project-subtitle-line">Real-Time Inventory State Synchronization &bull; JavaScript &bull; HTML5</div>
+
+            <ul class="project-bullets-list">
+              <li>Designed a cloud-synchronized inventory tracking platform to streamline real-time stock management.</li>
+              <li>Integrated responsive UI components with backend synchronization to minimize data latency across updates.</li>
+              <li>Maintains real-time inventory visibility and automated audit state synchronization.</li>
+            </ul>
+
+            <div class="project-footer-row">
+              <div class="project-tags-cloud">
+                <span class="tag-badge">JavaScript</span>
+                <span class="tag-badge">Cloud Sync</span>
+                <span class="tag-badge">State Management</span>
+              </div>
+
+              <div class="project-links-group">
+                <a href="https://github.com/dimetsukokonoi/StockSync" target="_blank" rel="noopener noreferrer" class="btn-editorial-pill">
+                  <span>Source Code</span>
+                  <svg width="12" height="12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Technical Stack & Skills Matrix -->
+    <section class="section-editorial porcelain-backdrop" id="skills">
+      <div class="container">
+        <div class="editorial-section-header">
+          <h2 class="editorial-giant-title">
+            stack <span class="phonetic-badge">(competencies)</span>
+          </h2>
+          <p class="editorial-sub-desc">
+            Programming languages, engineering platforms, and foundational computer science disciplines.
+          </p>
+        </div>
+
+        <div class="skills-editorial-grid">
+          <div class="skill-category-card">
+            <h3 class="skill-category-title">Languages</h3>
+            <div class="skill-pills-wrap">
+              <span class="skill-spec-pill">C++</span>
+              <span class="skill-spec-pill">Java</span>
+              <span class="skill-spec-pill">JavaScript</span>
+              <span class="skill-spec-pill">SQL</span>
+              <span class="skill-spec-pill">HTML5</span>
+              <span class="skill-spec-pill">CSS3</span>
+            </div>
+          </div>
+
+          <div class="skill-category-card">
+            <h3 class="skill-category-title">Tools &amp; Platforms</h3>
+            <div class="skill-pills-wrap">
+              <span class="skill-spec-pill">Git / GitHub</span>
+              <span class="skill-spec-pill">Codeforces</span>
+              <span class="skill-spec-pill">Linux / Bash</span>
+              <span class="skill-spec-pill">Chrome DevTools</span>
+              <span class="skill-spec-pill">VS Code</span>
+              <span class="skill-spec-pill">Microcontroller IDEs</span>
+            </div>
+          </div>
+
+          <div class="skill-category-card">
+            <h3 class="skill-category-title">Core Disciplines</h3>
+            <div class="skill-pills-wrap">
+              <span class="skill-spec-pill">Algorithms &amp; Data Structures (DSA)</span>
+              <span class="skill-spec-pill">Object-Oriented Programming (OOP)</span>
+              <span class="skill-spec-pill">Telemetry &amp; Embedded Systems</span>
+              <span class="skill-spec-pill">Hardware Circuit Prototyping</span>
+              <span class="skill-spec-pill">Relational Schema Design</span>
+              <span class="skill-spec-pill">Technical Instruction</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Honors & Achievements (Exhibition Ledger) -->
+    <section class="section-editorial" id="honors">
+      <div class="container">
+        <div class="editorial-section-header">
+          <h2 class="editorial-giant-title">
+            honors <span class="phonetic-badge">(ledger)</span>
+          </h2>
+          <p class="editorial-sub-desc">
+            National hackathons, competitive programming, and research achievements.
+          </p>
+        </div>
+
+        <div class="honors-ledger-table">
+          <!-- 1: Mapathon Champion -->
+          <div class="honor-entry-row">
+            <span class="honor-rank-pill">Champion</span>
+            <div class="honor-title-block">
+              <h3>Mapathon 2026</h3>
+              <p>Awarded Champion for geospatial hazard analytics and multi-hazard early warning solutions.</p>
+            </div>
+            <div class="honor-org-col">
+              Organized by RIMES
+            </div>
+          </div>
+
+          <!-- 2: Blockchain Olympiad -->
+          <div class="honor-entry-row">
+            <span class="honor-rank-pill">4th Place &bull; Nominated</span>
+            <div class="honor-title-block">
+              <h3>Bangladesh Blockchain Olympiad (AI Category)</h3>
+              <p>Secured 4th Place (Honourable Mention) and officially nominated to represent Bangladesh at the International Data Science Olympiad in Hong Kong.</p>
+            </div>
+            <div class="honor-org-col">
+              Hong Kong Nomination
+            </div>
+          </div>
+
+          <!-- 3: NSU Cybernauts -->
+          <div class="honor-entry-row">
+            <span class="honor-rank-pill">Runner-Up</span>
+            <div class="honor-title-block">
+              <h3>NSU Cybernauts 2026 Hackathon</h3>
+              <p>Achieved Runner-Up pitching and building rapid software prototypes evaluated on real-world impact and architecture.</p>
+            </div>
+            <div class="honor-org-col">
+              North South University
+            </div>
+          </div>
+
+          <!-- 4: Cognisor AI Innoverse -->
+          <div class="honor-entry-row">
+            <span class="honor-rank-pill">Finalist</span>
+            <div class="honor-title-block">
+              <h3>Cognisor AI Innoverse Hackathon</h3>
+              <p>Selected as a Finalist team after competitive evaluation rounds for practical AI-driven software architecture.</p>
+            </div>
+            <div class="honor-org-col">
+              Cognisor AI
+            </div>
+          </div>
+
+          <!-- 5: Codeforces -->
+          <div class="honor-entry-row">
+            <span class="honor-rank-pill">250+ Solved</span>
+            <div class="honor-title-block">
+              <h3>Codeforces Problem Solving</h3>
+              <p>Active competitive programmer (<a href="https://codeforces.com/profile/MizukiHiroshi" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">@MizukiHiroshi</a>) solving problems in dynamic programming, graphs, and number theory.</p>
+            </div>
+            <div class="honor-org-col">
+              Competitive Programming
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Leadership & Experience -->
+    <section class="section-editorial porcelain-backdrop" id="leadership">
+      <div class="container">
+        <div class="editorial-section-header">
+          <h2 class="editorial-giant-title">
+            roles <span class="phonetic-badge">(leadership)</span>
+          </h2>
+          <p class="editorial-sub-desc">
+            Directing student robotics research, conducting hardware workshops, and managing university publications.
+          </p>
+        </div>
+
+        <div class="leadership-editorial-list">
+          <div class="leadership-card">
+            <div class="leadership-card-top">
+              <div>
+                <h3>Robotics Club of BRAC University (ROBU)</h3>
+                <div class="leadership-role-tag">Assistant Director &ndash; Research &amp; Project Management</div>
+              </div>
+              <span class="leadership-period">2025 &ndash; Present</span>
+            </div>
+
+            <ul class="project-bullets-list" style="margin-bottom:0;">
+              <li>Direct research initiatives and project delivery schedules across competitive robotics and hardware engineering teams.</li>
+              <li>Served as Instructor for <strong>&ldquo;Basics of Robotics&rdquo; (BOR)</strong>, training students in fundamental microcontroller programming, circuit prototyping, and hardware design.</li>
+              <li>Coordinate hardware engineering milestones and team readiness for national and inter-university technical competitions.</li>
+            </ul>
+          </div>
+
+          <div class="leadership-card">
+            <div class="leadership-card-top">
+              <div>
+                <h3>BRAC University Computer Club (BUCC)</h3>
+                <div class="leadership-role-tag">Executive &ndash; Press Release and Publication</div>
+              </div>
+              <span class="leadership-period">2025 &ndash; Present</span>
+            </div>
+
+            <ul class="project-bullets-list" style="margin-bottom:0;">
+              <li>Manage official press releases, event announcements, and technical publications for university-wide tech events.</li>
+              <li>Collaborate with organizing committees to curate editorial content, student spotlights, and showcase academic achievements.</li>
+              <li>Drive engagement across developer workshops, hackathons, and programming seminars.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact & Verified Resume -->
+    <section class="section-editorial" id="contact">
+      <div class="container">
+        <div class="contact-editorial-box">
+          <!-- Left Details -->
+          <div>
+            <h2 class="contact-headline">Let's build something remarkable.</h2>
+            <p class="contact-sub-text">
+              Open to engineering internships, technical collaborations, and software development opportunities.
+            </p>
+
+            <div class="contact-details-list">
+              <div class="contact-detail-row">
+                <div class="contact-row-left">
+                  <div class="contact-channel-icon">&#9993;</div>
+                  <div>
+                    <div class="contact-channel-label">Email</div>
+                    <div class="contact-channel-val">
+                      <a href="mailto:mujtahidulhasansami@gmail.com">mujtahidulhasansami@gmail.com</a>
+                    </div>
+                  </div>
+                </div>
+                <button class="copy-mini-btn" data-copy="mujtahidulhasansami@gmail.com" title="Copy Email">
+                  <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                </button>
+              </div>
+
+              <div class="contact-detail-row">
+                <div class="contact-row-left">
+                  <div class="contact-channel-icon">&#9742;</div>
+                  <div>
+                    <div class="contact-channel-label">Phone</div>
+                    <div class="contact-channel-val">
+                      <a href="tel:+8801933021307">+880 1933-021307</a>
+                    </div>
+                  </div>
+                </div>
+                <button class="copy-mini-btn" data-copy="01933021307" title="Copy Phone">
+                  <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                </button>
+              </div>
+
+              <div class="contact-detail-row">
+                <div class="contact-row-left">
+                  <div class="contact-channel-icon">&#10066;</div>
+                  <div>
+                    <div class="contact-channel-label">LinkedIn</div>
+                    <div class="contact-channel-val">
+                      <a href="https://www.linkedin.com/in/mujtahidulhasansami" target="_blank" rel="noopener noreferrer">in/mujtahidulhasansami</a>
+                    </div>
+                  </div>
+                </div>
+                <a href="https://www.linkedin.com/in/mujtahidulhasansami" target="_blank" rel="noopener noreferrer" class="copy-mini-btn" title="Open LinkedIn">
+                  <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Official Verified Resume Box -->
+          <div class="resume-featured-card">
+            <span class="project-discipline-tag">Curriculum Vitae</span>
+            <h3>Official Resume</h3>
+            <p>
+              Download a verified copy of my complete resume covering coursework, aerospace telemetry research, awards, and project repositories.
+            </p>
+
+            <div class="resume-btn-stack">
+              <a href="Resume - Mujtahidul Hasan Sami.pdf" target="_blank" download="Resume - Mujtahidul Hasan Sami.pdf" class="btn-editorial-pill primary">
+                <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                <span>Download PDF</span>
+              </a>
+              <a href="Resume - Mujtahidul Hasan Sami.pdf" target="_blank" class="btn-editorial-pill">
+                <span>In-Browser Preview</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Editorial Footer -->
+  <footer class="site-editorial-footer">
+    <div class="container footer-inner-grid">
+      <div class="footer-brand-statement">
+        &copy; 2026 Mujtahidul Hasan Sami &bull; Dhaka, Bangladesh
+      </div>
+
+      <ul class="footer-nav-row">
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Works</a></li>
+        <li><a href="#skills">Stack</a></li>
+        <li><a href="#honors">Honors</a></li>
+        <li><a href="#leadership">Leadership</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="Resume - Mujtahidul Hasan Sami.pdf" target="_blank" download="Resume - Mujtahidul Hasan Sami.pdf">Resume</a></li>
+      </ul>
+      <div class="theme-selector-pill" role="group" aria-label="Page color theme">
+        <button type="button" class="theme-opt-btn" data-theme-val="amber" aria-pressed="false">Amber</button>
+        <button type="button" class="theme-opt-btn" data-theme-val="cream" aria-pressed="false">Cream</button>
+        <button type="button" class="theme-opt-btn active" data-theme-val="dark" aria-pressed="true">Dark</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification Notice -->
+  <div id="toast-notice" class="toast-editorial" role="alert" aria-live="assertive">
+    Copied to clipboard
+  </div>
+
+  <!-- Interactive JavaScript -->
+  <script src="js/vendor/gsap.min.js" defer></script>
+  <script src="js/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="js/editorial.js" defer></script>
+</body>
+</html>

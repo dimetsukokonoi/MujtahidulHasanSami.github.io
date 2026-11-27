@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 450" fill="none">
+  <defs><radialGradient id="glow"><stop stop-color="#c4ab78" stop-opacity=".14"/><stop offset="1" stop-color="#c4ab78" stop-opacity="0"/></radialGradient><pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0v30" stroke="#d5c4a0" stroke-opacity=".035"/></pattern><linearGradient id="panel" x1="279" y1="140" x2="390" y2="290" gradientUnits="userSpaceOnUse"><stop stop-color="#444638"/><stop offset="1" stop-color="#24261f"/></linearGradient></defs>
+  <path fill="url(#grid)" d="M0 0h680v450H0z"/><ellipse cx="340" cy="214" rx="265" ry="170" fill="url(#glow)"/>
+  <ellipse cx="340" cy="218" rx="228" ry="90" transform="rotate(-19 340 218)" stroke="#c4b493" stroke-opacity=".2"/>
+  <ellipse cx="340" cy="218" rx="170" ry="135" transform="rotate(28 340 218)" stroke="#c4b493" stroke-opacity=".12" stroke-dasharray="3 6"/>
+  <circle cx="133" cy="286" r="4" fill="#d5be8d"/><circle cx="548" cy="144" r="3" fill="#d5be8d"/>
+  <path d="m299 140 83 20 23 131-83-20-23-131Z" fill="url(#panel)" stroke="#c0b18e" stroke-opacity=".6"/>
+  <path d="m299 140-28 24 23 131 28-24m60-111-28 24-83-20m23 131 83 20 28-24m-28 24-23-131" stroke="#b9aa88" stroke-opacity=".52"/>
+  <path d="m306 175 52 12 11 71-52-12-11-71Z" stroke="#d6c399" stroke-opacity=".85"/>
+  <path d="m312 191 50 12m-47 1 49 12m-46 2 48 11m-44-50 11 71m5-67 11 70" stroke="#d6c399" stroke-opacity=".35"/>
+  <path d="m318 146-8-47m-9-7h15m-11-9h17" stroke="#dbc795" stroke-width="1.5"/>
+  <path d="M291 96a32 32 0 0 1 40-7m-51-1a46 46 0 0 1 63-13" stroke="#ccb58a" stroke-opacity=".4"/>
+  <circle cx="354" cy="235" r="3" fill="#e0be7f"/>
+  <path d="M225 180h-52m16-6-16 6 16 6M452 256h58m-16-6 16 6-16 6" stroke="#cabb9e" stroke-opacity=".65"/>
+  <path d="M205 304h-53v38m288-3h75v-34" stroke="#cabb9e" stroke-opacity=".3"/>
+  <g fill="#e0d5bc" font-family="monospace" font-size="9" letter-spacing="1.5"><text x="103" y="160">SENSOR INPUT</text><text x="456" y="238">TELEMETRY</text><text x="91" y="362">ENVIRONMENT</text><text x="443" y="362">GROUND STATION</text></g>
+  <path d="M325 349h30m-15-8v16" stroke="#cabb9e" stroke-opacity=".4"/>
+</svg>

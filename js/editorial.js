@@ -1,221 +1,227 @@
-/**
- * Mujtahidul Hasan Sami — Editorial Portfolio Logic
- * Inspired by Awwwards typography showcases & creative agency portfolios
- */
-
+/* Portfolio interactions and progressive cinematic media. */
 document.addEventListener('DOMContentLoaded', () => {
-  // 1. Theme Switcher (Amber, Cream, Dark)
-  const themeBtns = document.querySelectorAll('.theme-opt-btn');
-  const savedTheme = localStorage.getItem('sami_editorial_theme') || 'amber';
+  const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const hero = document.getElementById('hero');
+  const header = document.getElementById('site-header');
+  const nav = document.getElementById('main-navigation');
+  const menuToggle = document.querySelector('.mobile-nav-toggle');
+  const navLinks = [...nav.querySelectorAll('a[href^="#"]')];
+  const themeButtons = document.querySelectorAll('.theme-opt-btn');
 
-  function applyTheme(theme) {
-    if (theme === 'amber') {
-      document.documentElement.removeAttribute('data-theme');
-    } else {
-      document.documentElement.setAttribute('data-theme', theme);
-    }
-    localStorage.setItem('sami_editorial_theme', theme);
-
-    themeBtns.forEach(btn => {
-      if (btn.getAttribute('data-theme-val') === theme) {
-        btn.classList.add('active');
-      } else {
-        btn.classList.remove('active');
-      }
+  function applyTheme(value) {
+    const theme = ['amber', 'cream', 'dark'].includes(value) ? value : 'dark';
+    document.documentElement.dataset.theme = theme;
+    themeButtons.forEach(button => {
+      const active = button.dataset.themeVal === theme;
+      button.classList.toggle('active', active);
+      button.setAttribute('aria-pressed', String(active));
     });
+    try { localStorage.setItem('sami_cinematic_theme', theme); } catch (_) { /* Storage is optional. */ }
   }
-
+  let savedTheme = 'dark';
+  try { savedTheme = localStorage.getItem('sami_cinematic_theme') || 'dark'; } catch (_) { /* Use the default. */ }
   applyTheme(savedTheme);
+  themeButtons.forEach(button => button.addEventListener('click', () => applyTheme(button.dataset.themeVal)));
 
-  themeBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      const themeVal = btn.getAttribute('data-theme-val');
-      applyTheme(themeVal);
-    });
-  });
-
-  // 2. Header Scroll & Active Section Spy
-  const siteHeader = document.getElementById('site-header');
-  const navPills = document.querySelectorAll('.nav-pill[href^="#"]');
-  const sections = document.querySelectorAll('section[id]');
-
-  function updateHeader() {
-    const scrollY = window.pageYOffset || document.documentElement.scrollTop;
-
-    if (siteHeader) {
-      if (scrollY > 40) {
-        siteHeader.classList.add('scrolled');
-      } else {
-        siteHeader.classList.remove('scrolled');
-      }
-    }
-
-    let current = '';
-    sections.forEach(sec => {
-      const top = sec.offsetTop - 140;
-      const height = sec.offsetHeight;
-      if (scrollY >= top && scrollY < top + height) {
-        current = sec.getAttribute('id');
-      }
-    });
-
-    if (current) {
-      navPills.forEach(pill => {
-        pill.classList.remove('active-solid');
-        if (pill.getAttribute('href') === `#${current}`) {
-          pill.classList.add('active-solid');
-        }
-      });
-    }
+  function closeMenu() {
+    nav.classList.remove('mobile-open');
+    menuToggle.setAttribute('aria-expanded', 'false');
+    menuToggle.setAttribute('aria-label', 'Open navigation');
   }
+  menuToggle.addEventListener('click', () => {
+    const open = nav.classList.toggle('mobile-open');
+    menuToggle.setAttribute('aria-expanded', String(open));
+    menuToggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+  });
+  navLinks.forEach(link => link.addEventListener('click', closeMenu));
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && nav.classList.contains('mobile-open')) {
+      closeMenu();
+      menuToggle.focus();
+    }
+  });
+  document.addEventListener('click', event => {
+    if (!header.contains(event.target)) closeMenu();
+  });
+  window.matchMedia('(min-width: 701px)').addEventListener('change', closeMenu);
 
-  window.addEventListener('scroll', updateHeader, { passive: true });
+  let headerFrame = 0;
+  const updateHeader = () => {
+    const heroBounds = hero.getBoundingClientRect();
+    const overScene = heroBounds.top <= 1 && heroBounds.bottom > header.offsetHeight;
+    header.classList.toggle('scrolled', !overScene && window.scrollY > 40);
+    headerFrame = 0;
+  };
+  window.addEventListener('scroll', () => {
+    if (!headerFrame) headerFrame = requestAnimationFrame(updateHeader);
+  }, { passive: true });
   updateHeader();
-
-  // 3. Interactive Hero Wordmark & Floating Deck Following Cursor (Video 00:04 - 00:06)
-  const wordmarkBox = document.querySelector('.hero-wordmark-container');
-  const hoverDeck = document.querySelector('.hero-hover-deck');
-  const deckCards = document.querySelectorAll('.deck-card');
-
-  if (wordmarkBox && hoverDeck) {
-    let mouseX = 0;
-    let mouseY = 0;
-    let currentX = 0;
-    let currentY = 0;
-    let isHovering = false;
-
-    wordmarkBox.addEventListener('mouseenter', () => {
-      isHovering = true;
-      wordmarkBox.classList.add('is-hovered');
-    });
-
-    wordmarkBox.addEventListener('mouseleave', () => {
-      isHovering = false;
-      wordmarkBox.classList.remove('is-hovered');
-      // Reset card transforms
-      deckCards.forEach((c, idx) => {
-        if (idx === 0) c.style.transform = 'translate(-70%, -50%) rotate(-8deg)';
-        if (idx === 1) c.style.transform = 'translate(-30%, -45%) rotate(6deg)';
-        if (idx === 2) c.style.transform = 'translate(-50%, -60%) rotate(-2deg)';
+  const sectionObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      navLinks.forEach(link => {
+        const active = link.hash === `#${entry.target.id}`;
+        link.classList.toggle('active-solid', active);
+        if (active) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
       });
     });
+  }, { rootMargin: '-15% 0px -65% 0px' });
+  document.querySelectorAll('main section[id]').forEach(section => sectionObserver.observe(section));
 
-    wordmarkBox.addEventListener('mousemove', (e) => {
-      const rect = wordmarkBox.getBoundingClientRect();
-      const x = e.clientX - rect.left - rect.width / 2;
-      const y = e.clientY - rect.top - rect.height / 2;
-      mouseX = x * 0.15;
-      mouseY = y * 0.15;
+  // Attach media only after checking motion and data preferences.
+  const video = document.getElementById('hero-video');
+  const sceneToggle = document.getElementById('scene-toggle');
+  const connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+  const conserveData = Boolean(connection?.saveData || /(^|-)2g$/.test(connection?.effectiveType || ''));
+  let userPaused = motionPreference.matches || conserveData;
+  let heroVisible = true;
+  let sourceLoaded = false;
+  let mediaFailed = false;
+  let sceneEnded = false;
+  video.muted = true;
+  video.defaultMuted = true;
 
-      deckCards.forEach((c, idx) => {
-        const factor = (idx + 1) * 0.4;
-        const rot = (idx === 0 ? -8 : idx === 1 ? 6 : -2) + mouseX * 0.1;
-        c.style.transform = `translate(calc(-50% + ${mouseX * factor}px), calc(-50% + ${mouseY * factor}px)) rotate(${rot}deg)`;
+  function updateSceneControl() {
+    sceneToggle.setAttribute('aria-pressed', String(!sceneEnded && userPaused));
+    sceneToggle.dataset.ended = String(sceneEnded);
+    sceneToggle.setAttribute('aria-label', sceneEnded ? 'Replay background animation' : userPaused ? 'Play background animation' : 'Pause background animation');
+    sceneToggle.querySelector('.scene-toggle-label').textContent = sceneEnded ? 'Replay scene' : userPaused ? 'Play scene' : 'Pause scene';
+  }
+  function loadScene() {
+    if (sourceLoaded || mediaFailed) return;
+    const smallerVideo = window.matchMedia('(max-width: 700px)').matches || connection?.effectiveType === '3g';
+    const mp4 = smallerVideo ? video.dataset.mobileSrc : video.dataset.desktopSrc;
+    const fallback = smallerVideo ? video.dataset.mobileFallbackSrc : video.dataset.fallbackSrc;
+    video.src = video.canPlayType('video/mp4; codecs="avc1.640028"') ? mp4 : fallback;
+    video.preload = 'auto';
+    video.load();
+    sourceLoaded = true;
+  }
+  function syncScene() {
+    updateSceneControl();
+    if (userPaused || !heroVisible || document.hidden || mediaFailed || sceneEnded) {
+      video.pause();
+      return;
+    }
+    loadScene();
+    const attempt = video.play();
+    if (attempt) attempt.catch(error => {
+      if (error.name === 'AbortError') return;
+      userPaused = true;
+      updateSceneControl();
+    });
+  }
+  video.addEventListener('playing', () => video.classList.add('is-playing'));
+  // VID 01 contains the actual camera approach. Preserve its
+  // perspective and 1x timing, then hold the close-up instead of snapping wide.
+  video.addEventListener('ended', () => {
+    sceneEnded = true;
+    updateSceneControl();
+  });
+  video.addEventListener('error', () => {
+    mediaFailed = true;
+    video.classList.remove('is-playing');
+    sceneToggle.hidden = true;
+  });
+  sceneToggle.hidden = false;
+  sceneToggle.addEventListener('click', () => {
+    if (sceneEnded) {
+      video.currentTime = 0;
+      sceneEnded = false;
+      userPaused = false;
+    } else {
+      userPaused = !userPaused;
+    }
+    syncScene();
+  });
+  const heroObserver = new IntersectionObserver(entries => {
+    const visible = entries[0].isIntersecting;
+    if (visible && !heroVisible && sceneEnded && !userPaused) {
+      video.currentTime = 0;
+      sceneEnded = false;
+    }
+    heroVisible = visible;
+    syncScene();
+  }, { threshold: 0 });
+  heroObserver.observe(hero);
+  document.addEventListener('visibilitychange', syncScene);
+  window.addEventListener('pagehide', () => video.pause());
+  window.addEventListener('pageshow', syncScene);
+  motionPreference.addEventListener('change', event => {
+    userPaused = event.matches || conserveData;
+    syncScene();
+  });
+  syncScene();
+
+  if (window.gsap && window.ScrollTrigger) {
+    gsap.registerPlugin(ScrollTrigger);
+    const animations = gsap.matchMedia();
+
+    animations.add('(prefers-reduced-motion: no-preference)', () => {
+      gsap.timeline({ defaults: { ease: 'power3.out' } })
+        .from('.header-brand, .header-nav-pills, .header-actions', { y: -14, opacity: 0, duration: 0.85, stagger: 0.08 })
+        .from('.hero-topline', { opacity: 0, y: 10, duration: 1 }, 0.2)
+        .from('.hero-heading-line', { yPercent: 110, duration: 1.35 }, 0.25)
+        .from('.hero-caption', { opacity: 0, y: 12, duration: 1 }, 0.55)
+        .from('.hero-intro', { opacity: 0, y: 24, duration: 1 }, 0.7)
+        .from('.hero-footline', { opacity: 0, duration: 1 }, 1);
+      document.querySelectorAll('[data-reveal], .editorial-section-header, .about-editorial-grid, .project-item-card, .skills-editorial-grid, .honor-entry-row, .leadership-card, .contact-editorial-box').forEach(element => {
+        gsap.from(element, { y: 28, opacity: 0, duration: 0.8, ease: 'power2.out', scrollTrigger: { trigger: element, start: 'top 92%', once: true } });
       });
     });
   }
 
-  // 4. Floating Petals Subtle Animation
-  const petals = document.querySelectorAll('.floating-petal');
-  if (petals.length > 0) {
-    window.addEventListener('mousemove', (e) => {
-      const cx = (e.clientX / window.innerWidth - 0.5) * 20;
-      const cy = (e.clientY / window.innerHeight - 0.5) * 20;
-      petals.forEach((petal, i) => {
-        const speed = (i + 1) * 0.4;
-        petal.style.transform = `translate(${cx * speed}px, ${cy * speed}px) rotate(${i * 25}deg)`;
+  const filters = document.querySelectorAll('.filter-btn-pill');
+  const projects = document.querySelectorAll('.project-item-card');
+  filters.forEach(button => {
+    button.setAttribute('aria-pressed', String(button.classList.contains('active')));
+    button.addEventListener('click', () => {
+      filters.forEach(filter => {
+        const active = filter === button;
+        filter.classList.toggle('active', active);
+        filter.setAttribute('aria-pressed', String(active));
       });
-    }, { passive: true });
-  }
-
-  // 5. Center Asterisk Spin Interaction
-  const centerAsterisk = document.querySelector('.center-asterisk');
-  if (centerAsterisk) {
-    let rotation = 0;
-    centerAsterisk.addEventListener('click', () => {
-      rotation += 180;
-      centerAsterisk.style.transform = `rotate(${rotation}deg) scale(1.2)`;
-      setTimeout(() => {
-        centerAsterisk.style.transform = `rotate(${rotation}deg) scale(1)`;
-      }, 300);
-    });
-  }
-
-  // 6. Project Category Filter
-  const filterBtns = document.querySelectorAll('.filter-btn-pill');
-  const projectCards = document.querySelectorAll('.project-item-card');
-
-  filterBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      filterBtns.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-
-      const filterCategory = btn.getAttribute('data-filter');
-
-      projectCards.forEach(card => {
-        const categories = (card.getAttribute('data-category') || '').split(' ');
-        if (filterCategory === 'all' || categories.includes(filterCategory)) {
-          card.style.display = 'block';
-          setTimeout(() => {
-            card.style.opacity = '1';
-            card.style.transform = 'translateY(0)';
-          }, 10);
-        } else {
-          card.style.opacity = '0';
-          card.style.transform = 'translateY(12px)';
-          setTimeout(() => {
-            card.style.display = 'none';
-          }, 200);
-        }
+      projects.forEach(project => {
+        const categories = (project.dataset.category || '').split(' ');
+        project.hidden = button.dataset.filter !== 'all' && !categories.includes(button.dataset.filter);
       });
+      if (window.gsap) {
+        gsap.killTweensOf(projects);
+        gsap.set(projects, { clearProps: 'opacity,transform' });
+      }
+      if (window.ScrollTrigger) ScrollTrigger.refresh();
     });
   });
 
-  // 7. 1-Click Clipboard Copy with Toast Feedback
   const toast = document.getElementById('toast-notice');
-
-  function showToast(msg) {
-    if (!toast) return;
-    toast.textContent = msg;
+  let toastTimeout;
+  function showToast(message) {
+    clearTimeout(toastTimeout);
+    toast.textContent = message;
     toast.classList.add('show');
-    setTimeout(() => {
-      toast.classList.remove('show');
-    }, 2500);
+    toastTimeout = setTimeout(() => toast.classList.remove('show'), 2500);
   }
-
-  document.querySelectorAll('[data-copy]').forEach(el => {
-    el.addEventListener('click', (e) => {
-      e.preventDefault();
-      const val = el.getAttribute('data-copy');
-      if (!val) return;
-
-      navigator.clipboard.writeText(val).then(() => {
-        showToast(`Copied to clipboard: ${val}`);
-      }).catch(() => {
-        const ta = document.createElement('textarea');
-        ta.value = val;
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand('copy');
-        document.body.removeChild(ta);
-        showToast(`Copied to clipboard: ${val}`);
-      });
+  async function copyText(value) {
+    if (navigator.clipboard?.writeText) {
+      try { await navigator.clipboard.writeText(value); return true; } catch (_) { /* Try the legacy fallback. */ }
+    }
+    const input = document.createElement('textarea');
+    input.value = value;
+    input.style.cssText = 'position:fixed;top:0;left:-9999px';
+    document.body.appendChild(input);
+    input.select();
+    let copied = false;
+    try { copied = document.execCommand('copy'); } catch (_) { /* Report a failed copy honestly. */ }
+    input.remove();
+    return copied;
+  }
+  document.querySelectorAll('[data-copy]').forEach(button => {
+    button.addEventListener('click', async () => {
+      const value = button.dataset.copy;
+      const copied = await copyText(value);
+      showToast(copied ? `Copied: ${value}` : `Please copy manually: ${value}`);
+      button.focus({ preventScroll: true });
     });
   });
-
-  // 8. Mobile Menu Toggle
-  const mobileToggle = document.querySelector('.mobile-nav-toggle');
-  const navPillsContainer = document.querySelector('.header-nav-pills');
-
-  if (mobileToggle && navPillsContainer) {
-    mobileToggle.addEventListener('click', () => {
-      navPillsContainer.classList.toggle('mobile-open');
-    });
-
-    document.querySelectorAll('.nav-pill').forEach(pill => {
-      pill.addEventListener('click', () => {
-        navPillsContainer.classList.remove('mobile-open');
-      });
-    });
-  }
 });
